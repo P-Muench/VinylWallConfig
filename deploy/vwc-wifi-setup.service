@@ -1,0 +1,14 @@
+[Unit]
+Description=VinylWall Wi-Fi provisioning hotspot
+After=NetworkManager.service
+Wants=NetworkManager.service
+Before=vwc.service
+
+[Service]
+Type=oneshot
+Environment=VWC_DIR=@APP_DIR@
+ExecStart=/usr/bin/python3 @APP_DIR@/deploy/wifi_provision.py
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

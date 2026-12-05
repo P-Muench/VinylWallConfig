@@ -46,7 +46,23 @@ VinylWallConfig is a project that allows you to create a decorative vinyl wall d
 4. **Pair every wireless button to its receiver** (https://wiki.dfrobot.com/SKU_TEL0146_Self-Powered_Wireless_Switch_433Mhz#Pairing)
 3. **Place your vinyl records** on the shelves.
 
-### Software Setup
+### Quick Install (Raspberry Pi OS Bookworm or newer)
+
+On a fresh Raspberry Pi OS (set hostname/user in Raspberry Pi Imager), run:
+
+```bash
+curl -sSL https://raw.githubusercontent.com/P-Muench/VinylWallConfig/main/install.sh | sudo bash
+sudo reboot
+```
+
+The script installs Docker, generates certificates and a `.env` (with random secrets), and enables
+two systemd services: `vwc` (the docker compose stack, started on boot) and `vwc-wifi-setup`.
+If the Pi has no network on boot, it opens a hotspot **`VinylWall-Setup`** (password `vinylwall`;
+override with `VWC_HOTSPOT_SSID` / `VWC_HOTSPOT_PASSWORD`). Join it with your phone, and the setup page
+opens (or browse to `http://10.42.0.1`) to pick your Wi-Fi and optionally enter the Spotify credentials.
+The installer sets the hostname to `vinylwall` (override with `VWC_HOSTNAME=name`) and uses avahi/mDNS, so open `https://vinylwall.local/`. (Windows 10 and older Android may lack mDNS support; use the Pi's IP there.) Bluetooth provisioning is not implemented.
+
+### Manual Software Setup
 
 1. **Install Docker and Docker Compose** on your Raspberry Pi:
    ```bash

@@ -51,7 +51,7 @@ VinylWallConfig is a project that allows you to create a decorative vinyl wall d
 On a fresh Raspberry Pi OS (set hostname/user in Raspberry Pi Imager), run:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/P-Muench/VinylWallConfig/main/install.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/P-Muench/VinylWallConfig/refs/heads/master/install.sh | sudo bash
 sudo reboot
 ```
 
